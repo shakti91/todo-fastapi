@@ -8,7 +8,6 @@ from app.services.todo_service import todo_service
 
 router = APIRouter(prefix="/todos", tags=["todos"])
 
-
 @router.get("/", response_model=list[Todo])
 def get_todos(db: Session = Depends(get_session)):
     return todo_service.list_todos(db)
